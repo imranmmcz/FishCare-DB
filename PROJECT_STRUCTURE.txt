@@ -1,0 +1,223 @@
+================================================================================
+🐟 FISH CARE - PROJECT STRUCTURE
+================================================================================
+
+fish-care/
+│
+├── 📁 config/                          # Configuration Files
+│   ├── config.php                      # Main configuration
+│   └── database.php                    # Database connection
+│
+├── 📁 includes/                        # Common Include Files
+│   ├── header.php                      # Header with navigation
+│   └── footer.php                      # Footer
+│
+├── 📁 farmer/                          # Farmer Module (চাষী)
+│   ├── ponds.php                       # পুকুর তালিকা
+│   ├── add-pond.php                    # নতুন পুকুর যোগ
+│   ├── edit-pond.php                   # পুকুর সম্পাদনা
+│   ├── delete-pond.php                 # পুকুর মুছুন
+│   ├── pond-details.php                # পুকুর বিস্তারিত
+│   ├── add-transaction.php             # লেনদেন যোগ
+│   └── reports.php                     # রিপোর্ট
+│
+├── 📁 seller/                          # Seller Module (বিক্রেতা)
+│   ├── transactions.php                # সব লেনদেন
+│   ├── add-purchase.php                # ক্রয় যোগ
+│   ├── add-sale.php                    # বিক্রয় যোগ
+│   └── reports.php                     # রিপোর্ট
+│
+├── 📁 wholesaler/                      # Wholesaler Module (পাইকার)
+│   ├── shipments.php                   # চালান তালিকা
+│   ├── add-shipment.php                # নতুন চালান
+│   ├── shipment-details.php            # চালান বিস্তারিত
+│   └── reports.php                     # রিপোর্ট
+│
+├── 📄 index.php                        # Homepage
+├── 📄 login.php                        # Login page
+├── 📄 register.php                     # Registration page
+├── 📄 logout.php                       # Logout handler
+├── 📄 dashboard.php                    # User dashboard
+├── 📄 profile.php                      # User profile
+├── 📄 market-prices.php                # বাজার দর
+├── 📄 add-market-price.php             # বাজার দর যোগ
+│
+├── 📄 database.sql                     # Database schema
+├── 📄 .htaccess                        # Apache configuration
+├── 📄 README.md                        # Documentation
+├── 📄 INSTALL.txt                      # Installation guide
+└── 📄 PROJECT_STRUCTURE.txt            # This file
+
+================================================================================
+DATABASE TABLES
+================================================================================
+
+1. users                    - সব ইউজার (চাষী, বিক্রেতা, পাইকার, অ্যাডমিন)
+2. ponds                    - চাষীদের পুকুর
+3. pond_transactions        - পুকুরের আয়-ব্যয়
+4. market_prices            - বাজার দর
+5. seller_purchases         - বিক্রেতার ক্রয়
+6. seller_sales             - বিক্রেতার বিক্রয়
+7. wholesaler_shipments     - পাইকারের চালান
+8. shipment_items           - চালানের আইটেম
+
+================================================================================
+KEY FEATURES BY USER TYPE
+================================================================================
+
+চাষী (FARMER):
+✅ পুকুর যোগ/সম্পাদনা/মুছুন
+✅ আয় লেনদেন (মাছ বিক্রয়, পোনা বিক্রয়)
+✅ ব্যয় লেনদেন (খাবার, সার, ঔষধ, শ্রমিক)
+✅ পুকুর অনুযায়ী লাভ-ক্ষতি দেখুন
+✅ মজুদ ট্র্যাকিং
+
+বিক্রেতা (SELLER):
+✅ ক্রয় রেকর্ড (সরবরাহকারী, মাছের ধরন, দর)
+✅ বিক্রয় রেকর্ড (ক্রেতা, মাছের ধরন, দর)
+✅ দৈনিক/মাসিক লাভ-ক্ষতি
+✅ গ্রাহক তথ্য সংরক্ষণ
+✅ স্টক অনুসরণ
+
+পাইকার (WHOLESALER):
+✅ চালান তৈরি (গন্তব্য, পরিমাণ, খরচ)
+✅ একাধিক মাছের আইটেম যোগ
+✅ ডেলিভারি স্ট্যাটাস আপডেট
+✅ বিক্রয় হিসাব ও লাভ গণনা
+✅ অঞ্চলভিত্তিক রিপোর্ট
+
+সাধারণ (ALL USERS):
+✅ বাজার দর দেখুন (বিভাগ, জেলা, উপজেলা অনুযায়ী)
+✅ বাজার দর যোগ করুন
+✅ প্রোফাইল আপডেট
+✅ পাসওয়ার্ড পরিবর্তন
+
+================================================================================
+TECHNOLOGY STACK
+================================================================================
+
+Backend:
+- PHP 7.4+ with PDO
+- MySQL 5.7+ / MariaDB 10.3+
+- Session-based Authentication
+- Password Hashing (bcrypt)
+- SQL Injection Protection
+
+Frontend:
+- HTML5
+- CSS3
+- JavaScript (ES6+)
+- Bootstrap 5.3.0
+- Font Awesome 6.4.0
+- Google Fonts (Noto Sans Bengali)
+
+Security:
+- Prepared Statements (SQL Injection Prevention)
+- Password Hashing
+- Input Sanitization (XSS Prevention)
+- Session Management
+- CSRF Protection Ready
+
+================================================================================
+MAIN FUNCTIONS (config/config.php)
+================================================================================
+
+isLoggedIn()           - Check if user is logged in
+getUserType()          - Get current user type
+getUserId()            - Get current user ID
+getUserName()          - Get current user name
+checkAuth()            - Redirect to login if not authenticated
+checkUserType($types)  - Check if user has specific type
+sanitize($data)        - Sanitize user input
+formatDate($date)      - Format date in Bangla style
+formatMoney($amount)   - Format money with BDT symbol
+redirect($url)         - Redirect to another page
+
+================================================================================
+RESPONSIVE DESIGN
+================================================================================
+
+- Mobile-first approach
+- Bootstrap 5 grid system
+- Responsive tables
+- Mobile-friendly forms
+- Touch-friendly buttons
+- Optimized for all screen sizes
+
+Screen Sizes:
+- Mobile: < 768px
+- Tablet: 768px - 1024px
+- Desktop: > 1024px
+
+================================================================================
+BROWSER COMPATIBILITY
+================================================================================
+
+✅ Chrome/Edge (Latest)
+✅ Firefox (Latest)
+✅ Safari (Latest)
+✅ Mobile Browsers (iOS Safari, Chrome Mobile)
+✅ Opera (Latest)
+
+================================================================================
+FILE SIZES (Approximate)
+================================================================================
+
+Total Project Size: ~150 KB (without database)
+- PHP Files: ~100 KB
+- SQL File: ~10 KB
+- Config Files: ~5 KB
+- Documentation: ~35 KB
+
+Database Size (Empty): ~50 KB
+Database Size (With Sample Data): Varies
+
+================================================================================
+PERFORMANCE
+================================================================================
+
+- Optimized SQL queries with indexes
+- CDN for Bootstrap & Font Awesome
+- Minimal custom CSS/JS
+- Session-based authentication (no token overhead)
+- Efficient data pagination (LIMIT 100)
+
+================================================================================
+FUTURE ENHANCEMENTS
+================================================================================
+
+Planned Features:
+📊 Advanced Reports with Charts
+📱 Mobile Application (React Native)
+💬 SMS Notifications
+🔔 Weather Alerts
+📈 Market Trend Analysis
+🤝 Direct Farmer-Seller Connection
+💼 Invoice Generation
+📦 Inventory Management
+🌐 Multi-language Support
+☁️ Cloud Backup
+
+================================================================================
+SUPPORT & MAINTENANCE
+================================================================================
+
+Regular Updates:
+- Security patches
+- Bug fixes
+- Feature enhancements
+- Performance improvements
+
+Contact:
+- Email: admin@fishcare.com
+- Documentation: README.md
+- Installation: INSTALL.txt
+
+================================================================================
+
+Project Created: 2025-10-24
+Last Updated: 2025-10-24
+Version: 1.0.0
+License: Custom (Personal & Commercial Use)
+
+================================================================================
